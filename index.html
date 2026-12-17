@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080810">
+    <meta name="description" content="Play Rock Paper Scissors online with your friends.">
+
+    <title>RPS Arena | Ultimate Battle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo" onclick="goHome()">
+            RPS<span>ARENA</span>
+        </a>
+
+        <div class="online-status">
+            <span class="status-dot"></span>
+            ONLINE
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- HOME SCREEN -->
+
+        <section id="home" class="screen">
+
+            <div class="hero-icon">
+                ⚔️
+            </div>
+
+            <p class="subtitle">THE ULTIMATE BATTLE</p>
+
+            <h1>
+                ROCK PAPER
+                <span>SCISSORS</span>
+            </h1>
+
+            <p class="description">
+                Challenge your friends or battle against AI.
+                Choose your move and become the champion.
+            </p>
+
+            <div class="menu">
+
+                <button class="primary-btn"
+                    onclick="showMode('computer')">
+
+                    <span>🤖</span>
+                    PLAY VS COMPUTER
+
+                </button>
+
+                <button class="secondary-btn"
+                    onclick="showMode('online')">
+
+                    <span>🌐</span>
+                    ONLINE MULTIPLAYER
+
+                </button>
+
+            </div>
+
+            <div class="game-info">
+
+                <div>
+                    <strong>01</strong>
+                    <span>CLASSIC GAME</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>ONLINE BATTLE</span>
+                </div>
+
+                <div>
+                    <strong>03</strong>
+                    <span>FREE TO PLAY</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ONLINE SCREEN -->
+
+        <section id="online" class="screen hidden">
+
+            <div class="section-icon">🌐</div>
+
+            <p class="subtitle">PLAY WITH FRIENDS</p>
+
+            <h2>ONLINE <span>BATTLE</span></h2>
+
+            <p class="description">
+                Create a room or join your friend's battle.
+            </p>
+
+            <div class="room-card">
+
+                <label for="playerName">
+                    YOUR PLAYER NAME
+                </label>
+
+                <input
+                    type="text"
+                    id="playerName"
+                    placeholder="Enter your name"
+                    maxlength="15"
+                    autocomplete="nickname"
+                >
+
+                <button class="primary-btn"
+                    onclick="createRoom()">
+
+                    CREATE ROOM
+
+                </button>
+
+                <div class="separator">
+                    <span></span>
+                    OR JOIN A ROOM
+                    <span></span>
+                </div>
+
+                <label for="roomCode">
+                    ROOM CODE
+                </label>
+
+                <input
+                    type="text"
+                    id="roomCode"
+                    placeholder="Enter 6-digit code"
+                    maxlength="6"
+                    autocomplete="off"
+                >
+
+                <button class="secondary-btn"
+                    onclick="joinRoom()">
+
+                    JOIN ROOM
+
+                </button>
+
+                <p id="roomMessage" aria-live="polite"></p>
+
+            </div>
+
+            <button class="back-btn" onclick="goHome()">
+                ← BACK TO HOME
+            </button>
+
+        </section>
+
+
+        <!-- GAME SCREEN -->
+
+        <section id="game" class="screen hidden">
+
+            <div class="game-header">
+
+                <p class="subtitle">THE BATTLE STARTS NOW</p>
+
+                <h2>ARENA <span>BATTLE</span></h2>
+
+            </div>
+
+
+            <!-- SCOREBOARD -->
+
+            <div class="scoreboard">
+
+                <div class="player">
+
+                    <div class="player-avatar">👤</div>
+
+                    <h3 id="player1">YOU</h3>
+
+                    <p id="score1">0</p>
+
+                    <span>PLAYER 01</span>
+
+                </div>
+
+
+                <div class="vs">
+
+                    <span>VS</span>
+
+                </div>
+
+
+                <div class="player">
+
+                    <div class="player-avatar">🤖</div>
+
+                    <h3 id="player2">COMPUTER</h3>
+
+                    <p id="score2">0</p>
+
+                    <span>PLAYER 02</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME RESULT -->
+
+            <div class="battle-area">
+
+                <p class="round-label">MAKE YOUR MOVE</p>
+
+                <h2 id="result">
+                    CHOOSE YOUR WEAPON
+                </h2>
+
+                <div class="moves">
+
+                    <div class="move-box">
+
+                        <span class="move-label">YOUR MOVE</span>
+
+                        <div id="yourMove" class="move-display">
+                            ?
+                        </div>
+
+                    </div>
+
+
+                    <div class="move-box">
+
+                        <span class="move-label">OPPONENT</span>
+
+                        <div id="opponentMove" class="move-display">
+                            ?
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHOICES -->
+
+                <p class="choose-text">
+                    SELECT YOUR MOVE
+                </p>
+
+                <div class="choices">
+
+                    <button class="choice" onclick="play('rock')">
+
+                        <span>✊</span>
+                        <small>ROCK</small>
+
+                    </button>
+
+
+                    <button class="choice" onclick="play('paper')">
+
+                        <span>✋</span>
+                        <small>PAPER</small>
+
+                    </button>
+
+
+                    <button class="choice" onclick="play('scissors')">
+
+                        <span>✌️</span>
+                        <small>SCISSORS</small>
+
+                    </button>
+
+                </div>
+
+
+                <button id="nextRound"
+                    class="secondary-btn hidden">
+
+                    NEXT ROUND →
+
+                </button>
+
+            </div>
+
+
+            <button class="back-btn" onclick="goHome()">
+                ← EXIT GAME
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            MADE FOR THE COMPETITIVE SPIRIT
+        </p>
+
+        <span>RPS ARENA © 2026</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,786 @@
+
+/* =========================================
+   RPS ARENA — LUXURY PREMIUM DESIGN
+   Black • Midnight Purple • Royal Blue
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080810;
+    --surface: #10101c;
+    --surface-light: #171727;
+    --purple: #9165ff;
+    --blue: #557cff;
+    --text: #f7f5ff;
+    --muted: #9291a8;
+    --border: rgba(255,255,255,0.08);
+    --gradient: linear-gradient(110deg, #a16cff, #587dff);
+    --shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(112,70,210,0.16), transparent 35%),
+        radial-gradient(ellipse at 90% 80%, rgba(55,90,220,0.13), transparent 35%),
+        var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,16,0.78);
+    backdrop-filter: blur(18px);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    text-decoration: none;
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.online-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b9b8ca;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #46e6a2;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #46e6a2;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 24px;
+    flex: 1;
+}
+
+.screen {
+    width: 100%;
+    animation: screenIn 0.55s ease both;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   HOME SCREEN
+========================================= */
+
+#home {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 30px;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    border: 1px solid rgba(160,120,255,0.25);
+    border-radius: 27px;
+    background: linear-gradient(145deg, #211839, #111426);
+    box-shadow:
+        0 0 50px rgba(135,90,255,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.subtitle {
+    color: #a88aff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 17px;
+}
+
+#home h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+#home h1 span,
+h2 span {
+    display: block;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 480px;
+    margin: 23px auto 35px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.menu {
+    max-width: 410px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.primary-btn,
+.secondary-btn {
+    min-height: 58px;
+    width: 100%;
+    padding: 15px 22px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.primary-btn {
+    color: white;
+    background: var(--gradient);
+    box-shadow: 0 9px 30px rgba(126,92,255,0.22);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 35px rgba(126,92,255,0.38);
+}
+
+.secondary-btn {
+    color: #ded8ff;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(153,124,255,0.28);
+}
+
+.secondary-btn:hover {
+    background: rgba(139,105,255,0.12);
+    border-color: var(--purple);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   GAME INFORMATION
+========================================= */
+
+.game-info {
+    margin: 65px auto 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.game-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.game-info strong {
+    font-size: 23px;
+    color: #a78aff;
+}
+
+.game-info span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* =========================================
+   ONLINE SCREEN
+========================================= */
+
+#online {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    border-radius: 22px;
+    background: #19142a;
+    border: 1px solid rgba(155,120,255,0.2);
+}
+
+#online h2,
+.game-header h2 {
+    font-size: 37px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.room-card {
+    margin-top: 35px;
+    padding: 30px;
+    text-align: left;
+    background: linear-gradient(145deg, #151523, #10101a);
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    box-shadow: var(--shadow);
+}
+
+.room-card label {
+    display: block;
+    margin-bottom: 11px;
+    color: #aaa7c1;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.room-card input {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    margin-bottom: 18px;
+    outline: none;
+    color: white;
+    background: #0b0b14;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.room-card input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(145,101,255,0.12);
+}
+
+.room-card input::placeholder {
+    color: #626176;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: #77758e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.separator span {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+#roomMessage {
+    margin-top: 15px;
+    color: #b69aff;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-btn {
+    margin-top: 28px;
+    padding: 13px 18px;
+    color: #aaa6bd;
+    background: transparent;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.back-btn:hover {
+    color: white;
+}
+
+/* =========================================
+   GAME HEADER
+========================================= */
+
+#game {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.game-header {
+    margin-bottom: 35px;
+}
+
+/* =========================================
+   SCOREBOARD
+========================================= */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 65px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 18px;
+    background: linear-gradient(145deg, #171726, #10101a);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-avatar {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #30214d, #17182d);
+    border: 1px solid rgba(160,130,255,0.2);
+}
+
+.player h3 {
+    margin-top: 13px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.player p {
+    margin: 7px 0;
+    font-size: 36px;
+    font-weight: 900;
+    color: #a78aff;
+}
+
+.player > span {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.vs {
+    width: 48px;
+    height: 48px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #8f5cff, #4b6fff);
+    box-shadow: 0 0 25px rgba(120,90,255,0.25);
+}
+
+/* =========================================
+   BATTLE AREA
+========================================= */
+
+.battle-area {
+    margin-top: 25px;
+    padding: 30px 25px;
+    background: linear-gradient(145deg, #151523, #0e0e18);
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    box-shadow: var(--shadow);
+}
+
+.round-label {
+    color: #a78aff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.battle-area h2 {
+    margin-top: 12px;
+    font-size: clamp(19px, 4vw, 27px);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.moves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin: 28px 0;
+}
+
+.move-box {
+    padding: 19px 10px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.move-label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.move-display {
+    margin-top: 13px;
+    font-size: 40px;
+}
+
+.choose-text {
+    margin-bottom: 17px;
+    color: #a8a5bc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   ROCK PAPER SCISSORS CHOICES
+========================================= */
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.choice {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: white;
+    background: linear-gradient(145deg, #201c35, #141423);
+    border: 1px solid rgba(151,120,255,0.19);
+    border-radius: 17px;
+}
+
+.choice span {
+    font-size: 36px;
+    transition: 0.3s;
+}
+
+.choice small {
+    color: #c5bddf;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.choice:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(145deg, #352456, #1b2446);
+    border-color: #9571ff;
+    box-shadow: 0 10px 28px rgba(122,91,255,0.18);
+}
+
+.choice:hover span {
+    transform: scale(1.12);
+}
+
+#nextRound {
+    margin-top: 25px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 23px 15px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: rgba(8,8,16,0.65);
+}
+
+footer p {
+    margin-bottom: 8px;
+    color: #a7a2bd;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: #626176;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 48px 17px;
+    }
+
+    .hero-icon {
+        width: 76px;
+        height: 76px;
+        font-size: 34px;
+        border-radius: 23px;
+        margin-bottom: 25px;
+    }
+
+    #home h1 {
+        font-size: clamp(35px, 10vw, 49px);
+        letter-spacing: -2px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 12px;
+        margin: 19px auto 28px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        min-height: 54px;
+        font-size: 10px;
+    }
+
+    .game-info {
+        margin-top: 45px;
+        gap: 8px;
+    }
+
+    .game-info strong {
+        font-size: 19px;
+    }
+
+    .game-info span {
+        font-size: 7px;
+        letter-spacing: 0.6px;
+    }
+
+    .room-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    #online h2,
+    .game-header h2 {
+        font-size: 31px;
+    }
+
+    .scoreboard {
+        grid-template-columns: 1fr 45px 1fr;
+        gap: 5px;
+        padding: 20px 10px;
+        border-radius: 18px;
+    }
+
+    .player-avatar {
+        width: 49px;
+        height: 49px;
+        font-size: 22px;
+    }
+
+    .player h3 {
+        font-size: 10px;
+    }
+
+    .player p {
+        font-size: 30px;
+    }
+
+    .vs {
+        width: 39px;
+        height: 39px;
+        font-size: 11px;
+    }
+
+    .battle-area {
+        padding: 23px 15px;
+        border-radius: 18px;
+    }
+
+    .move-display {
+        font-size: 34px;
+    }
+
+    .choice {
+        min-height: 100px;
+        border-radius: 14px;
+        gap: 10px;
+    }
+
+    .choice span {
+        font-size: 31px;
+    }
+
+    .choice small {
+        font-size: 8px;
+    }
+
+    footer p {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+}
+
+/* =========================================
+   SMALL PHONE SUPPORT
+========================================= */
+
+@media (max-width: 360px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #home h1 {
+        font-size: 33px;
+    }
+
+    .choices {
+        gap: 8px;
+    }
+
+    .choice {
+        min-height: 90px;
+    }
+
+    .choice span {
+        font-size: 27px;
+    }
+
+    .battle-area {
+        padding: 20px 11px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #a78aff;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
